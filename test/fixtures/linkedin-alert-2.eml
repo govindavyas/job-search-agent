@@ -1,0 +1,16 @@
+From: LinkedIn <jobs-noreply@linkedin.com>
+To: test@example.com
+Subject: 1 new job for "full stack developer" in Dubai
+Date: Tue, 2 Dec 2026 09:00:00 +0000
+X-Fixture: modelled on LinkedIn job-alert email structure (plain-text body); company and job ID are invented, for tests only
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+1 new job for "full stack developer" in Dubai
+
+Full Stack Developer
+Lumen Labs · Dubai (Remote)
+https://www.linkedin.com/jobs/view/4497600010/
+
+View all jobs: https://www.linkedin.com/jobs/search/?keywords=full%20stack%20developer

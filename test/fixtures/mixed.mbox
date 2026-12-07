@@ -1,0 +1,30 @@
+From linkedin@example.com Mon Dec 1 09:00:00 2026
+From: LinkedIn <jobs-noreply@linkedin.com>
+To: test@example.com
+Subject: New jobs for "node.js developer"
+Date: Mon, 1 Dec 2026 09:00:00 +0000
+X-Fixture: modelled on LinkedIn job-alert email structure (plain-text body); company and job ID are invented, for tests only
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Node.js Developer
+Beacon Systems · India (Remote)
+Contract · 6 months
+https://www.linkedin.com/jobs/view/4497600020/
+
+From hirist@example.com Tue Dec 2 10:30:00 2026
+From: Hirist <alerts@hirist.com>
+To: test@example.com
+Subject: New jobs matching "Vue.js Developer"
+Date: Tue, 2 Dec 2026 10:30:00 +0000
+X-Fixture: modelled on Hirist job-alert email structure (plain-text body); duplicate of the FalconWorks job in hirist-alert-1.eml, for dedupe tests
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Vue.js Developer
+FalconWorks · India (Remote)
+2 - 4 yrs · ₹6 - ₹8 LPA
+Skills: Vue.js, Node.js, TypeScript, PostgreSQL
+https://www.hirist.tech/j/vuejs-developer-falconworks-2-4-yrs

@@ -1,0 +1,54 @@
+From: LinkedIn <jobs-noreply@linkedin.com>
+To: test@example.com
+Subject: New jobs for "full stack developer"
+Date: Mon, 1 Dec 2026 09:00:00 +0000
+X-Fixture: modelled on LinkedIn job-alert email structure; all companies and job IDs are invented, for tests only
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUNDARY-1"
+
+--BOUNDARY-1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+New jobs for "full stack developer"
+
+Full Stack Engineer
+Acme Labs · India (Remote)
+https://www.linkedin.com/jobs/view/4497600001/
+
+Frontend Developer
+Northwind Tech · Pune (Remote)
+https://www.linkedin.com/jobs/view/4497600002/
+
+--BOUNDARY-1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>New jobs for "full stack developer"</p>
+<table>
+<tr><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4497600001/?trk=eml">Full Stack Engineer =E2=80=94 AI &amp; Automation</a><br>
+Acme Labs<br>
+India (Remote)<br>
+1 day ago<br>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4497600001/?trk=eml">View job</a>
+</td></tr>
+<tr><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4497600002/?trk=eml">Frontend Developer</a><br>
+Northwind Tech<br>
+Pune (Remote)<br>
+2 days ago<br>
+</td></tr>
+<tr><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4497600001/?trk=eml">Full Stack Engineer =E2=80=94 AI &amp; Automation</a><br>
+Acme Labs<br>
+India (Remote)<br>
+</td></tr>
+<tr><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4497600003/?trk=eml">DevOps Engineer</a><br>
+</td></tr>
+</table>
+</body></html>
+
+--BOUNDARY-1--

@@ -1,0 +1,53 @@
+From: Hirist <alerts@hirist.com>
+To: test@example.com
+Subject: New jobs matching "Vue.js Developer"
+Date: Tue, 2 Dec 2026 10:30:00 +0000
+X-Fixture: modelled on Hirist job-alert email structure; all companies and slugs are invented, for tests only
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUNDARY-2"
+
+--BOUNDARY-2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+New jobs matching "Vue.js Developer"
+
+Vue.js Developer
+FalconWorks · India (Remote)
+2 - 4 yrs · ₹6 - ₹8 LPA
+Skills: Vue.js, Node.js, TypeScript, PostgreSQL
+https://www.hirist.tech/j/vuejs-developer-falconworks-2-4-yrs
+
+Senior Python Engineer
+DataForge Analytics · Bengaluru
+5 - 8 yrs · ₹18 - ₹25 LPA
+Skills: Python, Django, PostgreSQL
+https://www.hirist.tech/j/senior-python-engineer-dataforge-5-8-yrs
+
+--BOUNDARY-2
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>New jobs matching "Vue.js Developer"</p>
+<table>
+<tr><td>
+<a href=3D"https://www.hirist.tech/j/vuejs-developer-falconworks-2-4-yrs">Vue.js Developer</a><br>
+FalconWorks<br>
+India (Remote)<br>
+2 - 4 yrs<br>
+=E2=82=B96 - =E2=82=B98 LPA<br>
+Skills: Vue.js, Node.js, TypeScript, PostgreSQL<br>
+</td></tr>
+<tr><td>
+<a href=3D"https://www.hirist.tech/j/senior-python-engineer-dataforge-5-8-yrs">Senior Python Engineer</a><br>
+DataForge Analytics<br>
+Bengaluru<br>
+5 - 8 yrs<br>
+=E2=82=B918 - =E2=82=B925 LPA<br>
+Skills: Python, Django, PostgreSQL<br>
+</td></tr>
+</table>
+</body></html>
+
+--BOUNDARY-2--

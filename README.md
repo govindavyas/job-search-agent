@@ -5,7 +5,9 @@ Govind Vyas's real criteria — full-time, Vue.js / Node.js / TypeScript
 full-stack, remote-first. v0.1 ingests leads from a JSON file and prints a
 ranked shortlist plus the rejects with reasons. v0.2 adds `ingest`:
 parse exported LinkedIn and Hirist job-alert emails (.eml / .mbox)
-into leads and rank them the same way.
+into leads and rank them the same way. v0.3 adds `tailor`: the tailored
+resume pieces for one shortlisted lead — summary, matching bullets
+from his verified resume, the salary to state, and what not to claim.
 
 No frameworks, no network calls, no credentials. The only dependency is
 TypeScript itself (dev); tests use Node's built-in `node:test`.
@@ -82,6 +84,40 @@ Ingested leads are exactly the `Lead` JSON shape from the Input format
 section, so you can also rank them later with `node dist/src/cli.js
 data/leads.json`. `data/leads.json` is git-ignored — it holds your
 exported mail, not project data.
+
+## Tailoring a resume (v0.3)
+
+```bash
+# Tailored resume pieces for one shortlisted lead
+node dist/src/cli.js tailor puma-swe1-fullstack
+
+# From your own leads file, machine-readable, written to a file
+node dist/src/cli.js tailor drivetrain-frontend data/leads.json --json --out tailored-drivetrain.json
+```
+
+What it returns:
+
+- **Summary** — one tailored line (role, company, matched stack, his two
+  employers, portfolio).
+- **Matched stack** — the lead's stack items that are in his core set.
+- **Resume bullets** — selected, never invented, from his verified resume
+  (`src/profile.ts`): the Vue 2→3 migration at FirstCry, the Node/Express
+  APIs, the PostgreSQL/MySQL/MongoDB work at Nebula Films, and — for
+  AI-adjacent roles — his job-search-agent side project. Nothing is
+  written that the resume does not support.
+- **Salary to state** — his rule: the midpoint of a stated range
+  (₹6–8 LPA → ₹7 LPA; AED 10,000–14,000/month → AED 12,000/month),
+  "Negotiable" when no range is stated, and USD figures flagged for his
+  decision instead of converted.
+- **Cautions** — what not to claim: production depth in a heavy backend
+  the posting names (Java, Spring, Python…), production React depth
+  (familiarity only), ML/LLM engineering experience. Availability wording
+  is "glad to discuss the expected joining timeline", never a committed
+  start date.
+
+`tailor` refuses leads that are not fits — a rejected, contract,
+freelance or Dubai-on-site lead cannot be tailored. Run the rank
+command first to see the available lead ids.
 
 ## Input format
 
@@ -171,7 +207,9 @@ contract/freelance routing, unknown fields) plus scoring, a CLI
 end-to-end run over the sample leads, and v0.2: .eml/.mbox parsing
 (multipart, quoted-printable, base64), LinkedIn/Hirist alert parsing,
 dedupe, and an end-to-end `ingest` → ranked shortlist run over the
-fixtures in `test/fixtures/`.
+fixtures in `test/fixtures/`, and v0.3: tailoring (matched bullets,
+salary midpoint rule, USD flagging, do-not-claim cautions, refusal of
+non-fits).
 
 ## Layout
 
@@ -184,7 +222,9 @@ src/
   report.ts     shared shortlist / other / rejected report + table
   email.ts      offline .eml / .mbox parsing (headers, MIME, quoted-printable, base64)
   ingest.ts     LinkedIn / Hirist alert parsers, dedupe, lead conversion
-  cli.ts        CLI entry: rank a JSON file, or `ingest` emails
+  profile.ts    Govind's verified profile + resume bullets (v0.3 source of truth)
+  tailor.ts     resume tailoring: summary, bullets, salary, cautions
+  cli.ts        CLI entry: rank a JSON file, `ingest` emails, or `tailor` a lead
   index.ts      public exports
 test/
   filter.test.ts  accept/reject boundaries
@@ -193,6 +233,7 @@ test/
   email.test.ts   .eml / .mbox parsing, encodings, HTML → text
   ingest.test.ts  alert parsing, dedupe, lead conversion
   ingest-cli.test.ts  end-to-end `ingest` → ranked shortlist
+  tailor.test.ts  tailoring: bullets, salary rule, cautions, refusal of non-fits
   fixtures/     anonymised .eml / .mbox fixtures modelling LinkedIn/Hirist
                 alert structure (invented companies — for tests only)
 data/
@@ -204,6 +245,7 @@ data/
 
 - v0.2 — ✅ ingest leads from exported LinkedIn/Hirist alert emails
   (.eml / .mbox) instead of a hand-written JSON file.
-- v0.3 — tailor the resume per shortlisted role.
+- v0.3 — ✅ tailor the resume per shortlisted role (`tailor <lead-id>`):
+  summary, matching resume bullets, salary midpoint, do-not-claim cautions.
 - v0.4 — draft the outreach email in his voice and hold it for approval
   before sending; log outcomes back to the applications tracker.

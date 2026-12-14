@@ -209,7 +209,9 @@ end-to-end run over the sample leads, and v0.2: .eml/.mbox parsing
 dedupe, and an end-to-end `ingest` → ranked shortlist run over the
 fixtures in `test/fixtures/`, and v0.3: tailoring (matched bullets,
 salary midpoint rule, USD flagging, do-not-claim cautions, refusal of
-non-fits).
+non-fits), and v0.4: drafting (voice rules — no company/founder/
+automation mention, no start-date commitment, no salary in the body —
+follow-up dating, USD flagging, refusal of non-fits).
 
 ## Layout
 
@@ -224,7 +226,8 @@ src/
   ingest.ts     LinkedIn / Hirist alert parsers, dedupe, lead conversion
   profile.ts    Govind's verified profile + resume bullets (v0.3 source of truth)
   tailor.ts     resume tailoring: summary, bullets, salary, cautions
-  cli.ts        CLI entry: rank a JSON file, `ingest` emails, or `tailor` a lead
+  draft.ts      outreach drafting: application / follow-up, held for approval
+  cli.ts        CLI entry: rank, `ingest`, `tailor`, or `draft` a lead
   index.ts      public exports
 test/
   filter.test.ts  accept/reject boundaries
@@ -234,6 +237,7 @@ test/
   ingest.test.ts  alert parsing, dedupe, lead conversion
   ingest-cli.test.ts  end-to-end `ingest` → ranked shortlist
   tailor.test.ts  tailoring: bullets, salary rule, cautions, refusal of non-fits
+  draft.test.ts   drafting: voice rules, held-for-approval, refusal of non-fits
   fixtures/     anonymised .eml / .mbox fixtures modelling LinkedIn/Hirist
                 alert structure (invented companies — for tests only)
 data/
@@ -247,5 +251,9 @@ data/
   (.eml / .mbox) instead of a hand-written JSON file.
 - v0.3 — ✅ tailor the resume per shortlisted role (`tailor <lead-id>`):
   summary, matching resume bullets, salary midpoint, do-not-claim cautions.
-- v0.4 — draft the outreach email in his voice and hold it for approval
-  before sending; log outcomes back to the applications tracker.
+- v0.4 — ✅ draft the outreach email in his voice and hold it for approval
+  before sending (`draft <lead-id>`, `--kind follow-up --applied-on
+  "7 December"`): subject, body, salary-if-asked under the midpoint rule,
+  do-not-claim cautions for the approver, and a before-sending checklist.
+  It never sends.
+- v0.5 — log outcomes back to the applications tracker.

@@ -119,6 +119,26 @@ What it returns:
 freelance or Dubai-on-site lead cannot be tailored. Run the rank
 command first to see the available lead ids.
 
+## Tracking outcomes (v0.5)
+
+```bash
+# Log what happened (dates default to today)
+node dist/src/cli.js track add puma-swe1-fullstack --event applied --on 2026-12-07
+node dist/src/cli.js track add puma-swe1-fullstack --event follow-up --on 2026-12-11
+
+# What is due next?
+node dist/src/cli.js track list
+```
+
+Events: `applied`, `follow-up`, `reply`, `rejection`, `interview`, each
+with an optional `--note`. Records live in `data/applications.json`
+(git-ignored — real applications, not project data; override with
+`--file`). Follow-up cadence: first 4 calendar days after applying,
+second 7 days after the first, rolled forward to Monday off a weekend.
+Two follow-ups is the maximum and a third is refused; a reply, rejection
+or interview stops the clock. Logging the same event twice on one date
+is refused as a duplicate. The tracker records — it never sends.
+
 ## Input format
 
 ```json
@@ -211,7 +231,10 @@ fixtures in `test/fixtures/`, and v0.3: tailoring (matched bullets,
 salary midpoint rule, USD flagging, do-not-claim cautions, refusal of
 non-fits), and v0.4: drafting (voice rules — no company/founder/
 automation mention, no start-date commitment, no salary in the body —
-follow-up dating, USD flagging, refusal of non-fits).
+follow-up dating, USD flagging, refusal of non-fits), and v0.5:
+tracking (follow-up due dates with weekend roll-forward, the
+two-follow-up maximum, reply/rejection stopping the clock, duplicate
+refusal).
 
 ## Layout
 
@@ -227,7 +250,8 @@ src/
   profile.ts    Govind's verified profile + resume bullets (v0.3 source of truth)
   tailor.ts     resume tailoring: summary, bullets, salary, cautions
   draft.ts      outreach drafting: application / follow-up, held for approval
-  cli.ts        CLI entry: rank, `ingest`, `tailor`, or `draft` a lead
+  track.ts      applications tracker: outcome log + follow-up due dates
+  cli.ts        CLI entry: rank, `ingest`, `tailor`, `draft`, or `track`
   index.ts      public exports
 test/
   filter.test.ts  accept/reject boundaries
@@ -238,6 +262,7 @@ test/
   ingest-cli.test.ts  end-to-end `ingest` → ranked shortlist
   tailor.test.ts  tailoring: bullets, salary rule, cautions, refusal of non-fits
   draft.test.ts   drafting: voice rules, held-for-approval, refusal of non-fits
+  track.test.ts   tracker: due dates, weekend roll, two-follow-up cap, duplicates
   fixtures/     anonymised .eml / .mbox fixtures modelling LinkedIn/Hirist
                 alert structure (invented companies — for tests only)
 data/
@@ -256,4 +281,7 @@ data/
   "7 December"`): subject, body, salary-if-asked under the midpoint rule,
   do-not-claim cautions for the approver, and a before-sending checklist.
   It never sends.
-- v0.5 — log outcomes back to the applications tracker.
+- v0.5 — ✅ log outcomes back to the applications tracker (`track add` /
+  `track list`): applied / follow-up / reply / rejection / interview,
+  next follow-up computed (+4 days, then +7, weekends to Monday, two
+  maximum), duplicates refused.

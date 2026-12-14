@@ -1,6 +1,7 @@
 node_modules/
 dist/
 data/leads.json
+data/applications.json
 *.log
 .env
 .DS_Store
